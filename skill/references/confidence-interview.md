@@ -45,3 +45,30 @@ When you catch one of these, don't silently accept either version — surface it
 ## Output at the end
 
 Once confidence is stated as sufficient, summarize what's now known, organized by the dimensions above, explicitly labeling anything that's still an assumption (per the Knowledge States in `references/reasoning-framework.md`) rather than confirmed. This summary becomes the input to Stage 1 (Context Discovery) or directly to whichever deliverable was the actual goal — the interview isn't the deliverable, it's what makes the deliverable trustworthy.
+
+## Answer-options protocol
+
+Typing is the biggest cost to the person being interviewed, so lower it:
+
+- When a question has common answers, offer 2–4 likely options as a numbered list plus "something else" — the person can reply with a number or a short phrase. Make options mutually exclusive and concrete; never invent exotic ones just to fill the list. Use a multi-select form when several can be true at once.
+- Where a tappable-choice tool exists (e.g. `ask_user_input_v0`), prefer it for preference-style questions; use prose for open "walk me through it" questions where options would steer the answer.
+- You may batch 2–3 *closely related* questions in one turn; don't batch unrelated ones.
+- Options are for convenience, not suggestion: for the "actually want vs. think I should want" probes, avoid offering the polished best-practice answer as the first option, which invites reflexive agreement.
+
+## Gate before documents
+
+Don't generate formal deliverables (BRD, SRS, PRD, FRD) while any must-have dimension is below the stated threshold. Either keep interviewing, or produce the document with an explicit Open Questions section and a note that it's draft-level. If the user asks to proceed anyway, do — and label every unconfirmed item as Hypothesized/Observed (see `reasoning-framework.md`) rather than presenting it as settled.
+
+## Probe past behavior, not preferences
+
+The fastest way to separate "actually want" from "think I should want" is to move from hypotheticals to history. Instead of "Would you want audit logging?", ask "Tell me about the last time something changed and nobody knew who did it." A strong, specific story means a real requirement; no story at all usually means a should-want (and a candidate for the Wish list or Won't-this-release, not a Must). See the table in `elicitation-techniques.md`.
+
+Useful closers once confidence is high: "What haven't I asked that I should have?" and "How sure are you about what you told me — which answers would you want to double-check?" Treat the second answer as a list of items to downgrade to Observed.
+
+## Formats, scoring, and unsticking
+
+`interview-modes.md` has the three interview formats (one-at-a-time, batched numbered round, frontier/design-tree), the Round 0 topology gate that keeps you from overfitting to the loudest component, an optional clarity-scoring rubric, challenge moves (contrarian, simplifier, ontologist), and stopping rules. Use `clarifying-questions.md` for the ticket teardown and question bank, and `templates/interview-spec.md` for the output.
+
+## Ask for a real example — and keep it in proportion
+
+Where relevant, ask for an actual incident ("tell me about a time this went wrong"), briefly saying why: it reveals when the problem occurs and how it gets handled. Work with what they remember; don't require the exact cause or culprit. If there's no real example, use the normal workflow or a clearly labelled hypothetical. Separate real facts from guesses and hypotheticals, and **don't generalize one incident into policy for every case**.

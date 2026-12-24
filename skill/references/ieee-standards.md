@@ -6,7 +6,7 @@
 
 IEEE 29148 defines, among other things:
 - The recommended **SRS outline** (used in `templates/srs.md`): Introduction → Overall Description → Specific Requirements (functional, external interface, performance, design constraints, quality attributes) → Verification → Appendices.
-- Requirement quality characteristics a well-formed requirement should meet: **unambiguous, complete, singular (atomic), feasible, verifiable, correct, necessary, implementation-free, and traceable.** These map directly onto the SKILL.md quality checks and are what Stage 12 (Validation) should be checking against.
+- Requirement quality characteristics. For an **individual requirement** the 2018 edition lists: necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct, and conforming (the 2011 edition said "implementation free" where 2018 says "appropriate"; staying implementation-free is still good practice). For a **set** of requirements: complete, consistent, feasible, comprehensible, and able to be validated. Traceability is treated as a requirement attribute and a need across the set. These map onto the SKILL.md quality checks and are what Stage 12 (Validation) checks against. The standard is paywalled — confirm exact clause wording against your licensed copy before quoting it in a compliance document.
 - A **StRS** (Stakeholder Requirements Specification) sitting between business needs and the SRS — this is effectively what our BRD + stakeholder register jointly cover; there isn't a separate template for it here because BRD does that job, but call it out by name if the user specifically asks for a StRS.
 
 **IEEE 830-1998 (legacy)** SRS section numbering, for reference if someone asks for "the IEEE 830 format" by name:
@@ -27,3 +27,9 @@ If a user says "make this IEEE-compliant," that claim is only accurate for the S
 ## Traceability note
 
 29148 requires bidirectional traceability from stakeholder need through to verification — this is exactly what `templates/traceability-matrix.md` and Stage 13 already implement, so no change needed there.
+
+## Related standards and notations referenced elsewhere in this skill
+
+- **ISO/IEC 25010** — software product quality model; its characteristics are the category checklist in `quality-attributes.md` (2011 edition has eight; the 2023 revision adds Safety and renames two). Not an IEEE standard, but commonly paired with 29148 when specifying quality requirements.
+- **Planguage** (Tom Gilb) — a practitioner notation for making quality attributes measurable (Scale/Meter/Must/Plan/Wish). Convention, not a standard.
+- **Fagan inspection** — a formal peer-review method, described in `review-and-validation.md`. Convention, not a standard.

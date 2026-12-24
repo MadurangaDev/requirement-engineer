@@ -25,3 +25,9 @@ Determine explicitly: In Scope / Out of Scope / Future Scope / Dependencies / Ex
 Watch for scope creep starting here — anything proposed later should be checked against this boundary before being folded in silently (see Change Management, Stage 14).
 
 Output: Scope Statement + Boundary Definition + Initial Risk List (seeds `templates/risk-register.md`).
+
+## Related techniques
+
+- Stakeholder/user-class discovery questions and the "negative user" probe: `elicitation-techniques.md`
+- Context diagram to fix scope boundaries early: `modeling-techniques.md`, `templates/context-diagram.md`
+- Requirements-specific risks to seed the risk register: `requirements-management.md`

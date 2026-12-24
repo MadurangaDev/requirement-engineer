@@ -55,4 +55,4 @@ Group by feature/module. Each requirement gets a stable ID for traceability.
 See `traceability-matrix.md` for goal → requirement → acceptance criteria → test mapping.
 
 ## Appendix: Requirement Quality Self-Check (IEEE 29148)
-Before baselining, confirm each requirement is: unambiguous · complete · atomic (singular) · feasible · verifiable · correct · necessary · implementation-free · traceable. Flag any that fail this check rather than baselining them anyway.
+Before baselining, confirm each requirement is: necessary · appropriate · unambiguous · complete · singular · feasible · verifiable · correct · conforming (to the template and conventions), plus implementation-free and traceable (ID, source, and test link). For the set: complete, consistent, comprehensible, validatable. Flag any that fail this check rather than baselining them anyway.

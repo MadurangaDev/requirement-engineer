@@ -17,3 +17,19 @@ Each scenario should be independently testable. Cover the happy path AND at leas
 ## Non-Functional Acceptance (if applicable)
 - Performance: {}
 - Security: {}
+
+## Alternative format: AC with verification and prohibited side effects
+
+For higher-risk or hand-off work, add what must **not** happen and how it will be verified (full template: `acceptance-brief.md`):
+
+```
+AC-001: {observable behavior}
+- Scenario: {starting condition}
+- Action: {single trigger}
+- Expected: {observable result}
+- Must not: {prohibited side effect}
+- Verification: {test / manual review / accessibility / security / stakeholder acceptance}
+- Priority: Required | Important | Optional
+```
+
+A criterion like "the export works correctly and is secure" fails: nothing is observable, there is no trigger, no expected result, and no verification method. Two people should agree on whether a criterion was met.

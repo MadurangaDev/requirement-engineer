@@ -62,3 +62,23 @@ A requirement that can't be traced to a goal is worth questioning ("why does thi
 Business Problem → Business Goal → Business Requirement → Stakeholder Requirement → User Requirement → Functional Requirement → Non-Functional Requirement → Technical Design
 
 Keep discussion at the appropriate level — don't let a business-problem conversation jump straight to a database schema.
+
+## Provenance tags
+
+Alongside the knowledge state, tag every item with where it came from, so an AI proposal can never pass for a decision:
+
+- **confirmed** — the person said it or explicitly accepted it
+- **supplied** — stated in a document or ticket they provided
+- **evidenced** — found in code, data, or an authoritative source
+- **proposed** — your suggestion, not yet accepted
+- **unresolved** — unknown
+
+Proposals become requirements only when the person selects them; silence, a planned test, or "it seemed obvious" is neither a decision nor a verification. Don't fill blank input with invented facts or turn a suggestion into a mandatory requirement without approval.
+
+## What code and files can't tell you
+
+Inspect the repository, schemas, documents, and tests before asking for **technical facts** — how the system behaves today, its conventions, its contracts. Never infer **business constraints** from them: business rules, compliance and regulatory duties, contractual SLAs, pricing, retention policy, priorities, and target users are only knowable from the person or an authoritative document (PRD, contract, policy). Treat them as unknown until supplied; record them as assumptions to confirm, never as "discovered facts." The code shows what the system *does*, not what the business *requires*.
+
+## Claimed vs. verified progress
+
+When reconciling status (an issue thread, a hand-off, a "we're done" message), separate completed-and-evidenced work from claims. "Phase A is done" with no evidence stays *uncertain*, not accepted; captured is not accepted (data collected but not validated against criteria isn't finished). For each unfinished item record the next action, the missing prerequisite or evidence, and the acceptance check. Mark inaccessible evidence as unknown rather than assuming completion. Don't silently erase an earlier blocker, and don't assert it still stands without checking its current status.

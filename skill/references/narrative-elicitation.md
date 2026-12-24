@@ -38,3 +38,7 @@ Any point where the description speeds past a step ("...and then it just gets ap
 - Data jump → "locked out" — after how many failed attempts? Is that configurable? Is it logged? (surfaces a security NFR and a business rule)
 
 None of this was asked for directly. All of it came from paying attention to what the four sentences implied rather than just what they stated.
+
+## Listen for rule-shaped phrases
+
+Business rules often arrive as asides. Phrases that signal one: "we always…", "we never…", "the policy is…", "by law we have to…", "the formula for X is…", "only [role] can…", "if X happens then Y must…". When you hear one, capture it in the business-rule catalogue (`templates/business-rule-catalogue.md`) with its source, ask who owns it and how often it changes, and write the functional requirement separately. Rules scattered through prose or buried in code are a maintenance trap: when a rule changes, nobody knows every place that implements it.
