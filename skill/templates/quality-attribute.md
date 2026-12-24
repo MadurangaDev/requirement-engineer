@@ -18,5 +18,5 @@
 | **Priority** | High / Medium / Low, from the quality-attribute ranking |
 | **Traces to** | Business objective this serves |
 | **Source / authority** | Who set these numbers |
-| **Linked requirement (EARS)** | WHEN … THEN the system SHALL … |
+| **Linked requirement (EARS)** | WHEN …, the system SHALL … |
 | **Status** | Levels confirmed / open — list any unknown level as an open question |

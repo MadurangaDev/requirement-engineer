@@ -10,30 +10,35 @@
 
 ## Requirements
 
-### Requirement 1: {Name}
-**User Story:** As a {role}, I want {capability}, so that {benefit}
+Give every requirement a stable ID (FR-001, NFR-001); never renumber. Verification is test, inspection, analysis or demonstration.
 
-**Acceptance Criteria (EARS — see `references/ears-format.md`):**
-1. WHEN {event} THEN system SHALL {response}
-2. IF {condition} THEN system SHALL {response}
-3. WHEN {event} AND {condition} THEN system SHALL {response}
+### {Capability name}
+**User Story:** As a {role}, I want {capability}, so that {benefit}
+**Goal it serves:** {G-ID or one-line goal} · **Source:** {who or what}
+
+| ID | Requirement (EARS, see `references/ears-format.md`) | Priority | Verification |
+|----|------------------------------------------------------|----------|--------------|
+| FR-001 | WHEN {event}, the system SHALL {response}. | Must | Test: {what proves it} |
+| FR-002 | IF {unwanted condition}, THEN the system SHALL {response}. | Must | Test: {} |
+| FR-003 | WHILE {state}, the system SHALL {behavior}. | Should | Test: {} |
 
 **Edge Cases:**
-- {Edge case and how it's handled — see edge case patterns in ears-format.md}
+- {Edge case and the requirement ID that handles it; see edge case patterns in ears-format.md}
 
-### Requirement 2: {Name}
-{Continue pattern...}
+{Repeat per capability, continuing the ID sequence.}
 
 ## Key Constraints
 {Inline domain-specific numbers/limits that make requirements concrete and easy to reference — e.g. "Max File Size: 10MB," "Minimum Search Length: 2 characters," "Supported Types: PDF, PNG, JPG." Not every feature needs this section, but if requirements above reference a specific limit, state it here once rather than repeating the number in prose each time.}
 
-## Validation Checklist
-Run `references/ears-format.md`'s Completeness / Clarity / Consistency / Testability checklist before calling this done.
-
 ## Non-Functional Requirements
-- **Performance:** {measurable target, not "fast"}
-- **Security:** {}
-- **Accessibility:** {}
+| ID | Category | Requirement (with number or `[TBD]`) | Priority | Verification |
+|----|----------|---------------------------------------|----------|--------------|
+| NFR-001 | Performance | | | |
+| NFR-002 | Security | | | |
+| NFR-003 | Accessibility | | | |
+
+## Validation
+Run the quality checklist in `references/review-and-validation.md` before calling this done.
 
 ## Out of Scope
 - {Explicitly excluded from this feature}

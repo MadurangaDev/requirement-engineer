@@ -2,6 +2,32 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.1] - 2026-12-24
+
+### Added
+- Explanations of the $100 test, pairwise comparison, Kano and WSJF
+- A table showing how provenance, knowledge state, maturity and delivery status relate
+- State table, decision table and Planguage block in the domain examples
+
+### Enhanced
+- `feature-requirements.md` now has requirement IDs, goal and source, priority and verification
+- Domain examples now use requirement IDs
+
+### Changed
+- Interviews default to one question per turn with an 80% clarity threshold (90% for regulated or safety-related work)
+- Quality attributes: Planguage blocks are required for the ones that matter, a number and verification method for all
+- EARS examples and templates use the canonical form (`THEN` only after `IF`)
+- One quality checklist, in `review-and-validation.md`; validation report uses the same defect categories
+- Definition of Done now moves requirements to Verified
+- Download link and version badge updated
+
+### Removed
+- Duplicate quality checklists and the duplicate change-impact checklist
+
+### Fixed
+- Reference to a "Requirement Granularity Control" section that did not exist
+- Tool-specific name `ask_user_input_v0` in the interview guide
+
 ## [1.1.0] - 2026-12-24
 
 ### Added

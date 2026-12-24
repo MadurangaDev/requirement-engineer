@@ -11,7 +11,7 @@
 
 | # | Requirement / section | Finding | Category | Severity | Suggested fix | Owner | Status |
 |---|-----------------------|---------|----------|----------|---------------|-------|--------|
-| 1 | | | Ambiguity / Conflict / Missing / Untestable / Incomplete / Weak wording / Undefined term / Gold-plating | Critical / Major / Minor | | | Open |
+| 1 | | | Ambiguity / Incompleteness / Incorrectness / Inconsistency / Unverifiability / Infeasibility / Redundancy / Gold-plating | Critical / Major / Minor | | | Open |
 
 ## Gaps (requirements that should exist but don't)
 - {}
@@ -21,8 +21,8 @@
 |-------------|-------------|--------|----------------------|
 
 ## Quality checks run
-- [ ] Completeness · [ ] Clarity · [ ] Consistency · [ ] Testability (`references/ears-format.md`)
-- [ ] IEEE 29148 characteristics (`references/ieee-standards.md`)
+- [ ] Quality checklist, each requirement and the set (`references/review-and-validation.md`)
+- [ ] Requirement smells
 - [ ] Traceability audit · [ ] Glossary audit
 
 ## Open questions carried forward

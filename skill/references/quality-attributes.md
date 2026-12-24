@@ -19,7 +19,7 @@ Walk this list for every system; ask about each category even if the user didn't
 
 ## Planguage specification (Tom Gilb)
 
-Planguage makes a quality attribute measurable by naming the scale, the way to measure it, and three levels of "good enough." Use it for any NFR that matters; trivial ones can go straight to EARS.
+Planguage makes a quality attribute measurable by naming the scale, the way to measure it, and three levels of "good enough." Use it for any NFR that matters; simple ones can go straight to EARS, provided the statement carries a number (or `[TBD]`) and a way to verify it.
 
 | Keyword | Meaning |
 |---|---|
@@ -45,7 +45,7 @@ Plan:   ≤ 1.5 s
 Wish:   ≤ 0.8 s
 ```
 
-Then express the Plan level as an EARS requirement so it's testable in the SRS: *WHEN a user submits a search THEN the system SHALL render first results within 1.5 s at P95 under 500 concurrent users.* Keep the Planguage block (`templates/quality-attribute.md`) as the supporting detail and link it from the requirement.
+Then express the Plan level as an EARS requirement so it's testable in the SRS: *WHEN a user submits a search, the system SHALL render first results within 1.5 s at P95 under 500 concurrent users.* Keep the Planguage block (`templates/quality-attribute.md`) as the supporting detail and link it from the requirement.
 
 If the user can't give Must/Plan/Wish numbers, don't invent them: record Scale and Meter, mark the levels as open questions, and propose a way to get them (benchmark the current system, check a competitor, ask who gets hurt at what threshold).
 

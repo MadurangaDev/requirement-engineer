@@ -9,8 +9,8 @@ Don't ask a question, get an answer, and move to specification. Instead:
 1. After every answer, internally re-assess confidence (0–100%) across the dimensions below.
 2. Ask the single question that targets the **lowest-confidence dimension** — not the next item on a checklist.
 3. State your current confidence and *what's driving it down* periodically, out loud, so the process is transparent rather than a hidden gate: *"Around 70% right now — the two things holding it back are how you want conflicting edits resolved, and whether this needs to work offline."*
-4. Keep going until you either hit the stated threshold (default: treat "98%" as "I could write the spec right now and defend every section if challenged") or you and the user agree remaining uncertainty is acceptable to proceed with as flagged assumptions.
-5. Don't pad the interview once genuinely confident — stopping at real 95% beats manufacturing questions to hit an arbitrary number. The threshold is a discipline against stopping too early, not a quota.
+4. Keep going until you reach the threshold (default: 80% clear; 90% for regulated or safety-related work; scoring in `interview-modes.md`), or you and the user agree the remaining uncertainty can proceed as flagged assumptions. If the person names their own threshold (e.g. "98%"), use it and say that the last few points cost many questions.
+5. Don't pad the interview once genuinely confident — stopping once the threshold is genuinely met beats manufacturing questions to hit an arbitrary number. The threshold is a discipline against stopping too early, not a quota.
 
 ## Confidence dimensions to track
 
@@ -38,7 +38,7 @@ When you catch one of these, don't silently accept either version — surface it
 
 ## Interaction shape
 
-- One question at a time, or a small tightly-grouped set — this is a conversation, not a form. See `ask_user_input_v0`-style single-question discipline, but note this mode is explicitly allowed to run for many turns, unlike the normal "ask at most one clarifying question then proceed" default.
+- One question per turn. Batch several only when the person asks for that. This mode may run for many turns, unlike a normal single clarifying question.
 - Don't front-load a giant list of every dimension above — that recreates the questionnaire this technique is meant to avoid. Let each answer determine the next question.
 - If the user's answers reveal the project is much smaller/simpler than the opening description implied, say so — collapsing scope honestly is as valuable as expanding it.
 
@@ -51,8 +51,7 @@ Once confidence is stated as sufficient, summarize what's now known, organized b
 Typing is the biggest cost to the person being interviewed, so lower it:
 
 - When a question has common answers, offer 2–4 likely options as a numbered list plus "something else" — the person can reply with a number or a short phrase. Make options mutually exclusive and concrete; never invent exotic ones just to fill the list. Use a multi-select form when several can be true at once.
-- Where a tappable-choice tool exists (e.g. `ask_user_input_v0`), prefer it for preference-style questions; use prose for open "walk me through it" questions where options would steer the answer.
-- You may batch 2–3 *closely related* questions in one turn; don't batch unrelated ones.
+- If a tappable-choice tool is available, use it for preference-style questions; use prose for open "walk me through it" questions where options would steer the answer.
 - Options are for convenience, not suggestion: for the "actually want vs. think I should want" probes, avoid offering the polished best-practice answer as the first option, which invites reflexive agreement.
 
 ## Gate before documents

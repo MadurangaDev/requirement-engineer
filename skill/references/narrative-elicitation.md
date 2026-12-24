@@ -10,7 +10,7 @@ As the process is described, tag every instance of these five signal types. Each
 "Then it goes to the warehouse team" introduces a role that was never formally scoped. → Surface: Who exactly? What's their access/permissions? Is this a manual handoff or does the system need to notify/route to them? Add to stakeholder discovery if not already captured.
 
 ### 2. Decision points
-"If the order is over $500, someone approves it" is a business rule and an approval workflow stated as an aside. → Surface: Who approves? What if they're unavailable? Is there a threshold edge case (exactly $500)? This becomes both a Business Rule entry and a functional requirement with an EARS conditional (`IF order total exceeds $500 THEN system SHALL route for approval`).
+"If the order is over $500, someone approves it" is a business rule and an approval workflow stated as an aside. → Surface: Who approves? What if they're unavailable? Is there a threshold edge case (exactly $500)? This becomes both a Business Rule entry and a functional requirement with an EARS conditional (`IF order total exceeds $500, THEN the system SHALL route for approval`).
 
 ### 3. Handoffs between people or systems
 "Customer pays, then we ship" skips the transition. → Surface: What happens if payment succeeds but the shipping system is unreachable? Partial payment? Is there a status the order sits in during the gap? A described handoff with no failure behavior is an incomplete requirement, not a resolved one.
@@ -24,7 +24,7 @@ Any point where the description speeds past a step ("...and then it just gets ap
 ## What to do with what you find
 
 - Don't convert a tagged item straight into a baselined requirement. It's Hypothesized or Observed (see reasoning-framework.md knowledge states) until confirmed.
-- Batch findings back to the stakeholder rather than interrogating line-by-line: "You mentioned the warehouse team gets involved for large orders — a few things I want to pin down: who exactly, what happens if they're slow, and what the customer sees while that's happening." One grouped follow-up beats five separate ones.
+- Play findings back by topic rather than interrogating line by line: "You mentioned the warehouse team handles large orders. Who exactly, and what happens if they're slow?" In a persistent interview, ask one question per turn.
 - Feed confirmed findings into the normal Stage 7 classification (Business Rule vs Functional Requirement vs NFR vs Assumption) — narrative elicitation is a discovery method, not a separate output format.
 
 ## Worked example

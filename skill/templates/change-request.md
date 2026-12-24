@@ -20,7 +20,7 @@
 | Dependencies | |
 | Business value of doing it / cost of not doing it | |
 
-**Implications checklist** (`references/change-control.md`): conflicts with a requirement · quality attributes · architecture · external interfaces · business rules · compliance · documentation/training · test cases · already-deployed requirements · unfinished dependencies
+**Impact checklist** (`references/change-control.md`): conflicts with a requirement · quality attributes · architecture · external interfaces · business rules · compliance · documentation/training · test cases · already-deployed requirements · unfinished dependencies
 
 ## Alternatives Considered
 {Defer, partial implementation, workaround, cheaper way to meet most of the need}

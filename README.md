@@ -3,7 +3,7 @@
 > A Claude skill that turns Claude into an active Requirements Engineer / Business Analyst — not a note-taker. It discovers the real need behind a stakeholder request, hunts for hidden requirements, writes testable specs, and keeps every generated document (BRD, SRS, user stories, traceability matrix, etc.) consistent with each other.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.1.1-blue.svg)](CHANGELOG.md)
 
 ---
 
@@ -19,7 +19,7 @@ Most "write me an SRS" prompts just transcribe whatever you say. This skill is b
 
 Download the `.skill` file directly — no cloning required:
 
-**[⬇️ Download requirement-engineer.skill](https://github.com/MadurangaDev/requirement-engineer/releases/download/beta-v1.1/requirement-engineer.skill)**
+**[⬇️ Download requirement-engineer.skill](https://github.com/MadurangaDev/requirement-engineer/releases/download/v1.1.1/requirement-engineer.skill)**
 
 Then install it in Claude Chat:
 
@@ -68,7 +68,7 @@ cp -r skill ~/.claude/skills/requirement-engineer
 "I'm building a subscription seat-management feature — here's how it currently works: ..."
 "Write me an SRS for this in IEEE format."
 "Give me a fast requirements doc for just this one feature."
-"Validate these requirements against the completeness/clarity/consistency/testability checklist."
+"Validate these requirements against the quality checklist."
 ```
 
 ---
@@ -86,12 +86,12 @@ skill/
 │   ├── domain-language.md            one term per concept across every artifact
 │   ├── narrative-elicitation.md      mining a described workflow for hidden requirements
 │   ├── elicitation-techniques.md     technique selector, interview progression, Mom Test, signal tags
-│   ├── ears-format.md                five canonical EARS patterns, shall/should/will, edge cases, checklist
+│   ├── ears-format.md                five canonical EARS patterns, shall/should/will, edge cases
 │   ├── quality-attributes.md         NFR taxonomy, Planguage, trade-off matrix, availability cheat-sheet
 │   ├── modeling-techniques.md        context/process/state/decision/CRUD/ER models as gap detectors
 │   ├── prioritization.md             MoSCoW (60/20/20, litmus test), value/cost/risk, $100, pairwise, Kano, WSJF
-│   ├── review-and-validation.md      review types, defect taxonomy, requirement smells, test derivation
-│   ├── change-control.md             triage, impact analysis, implications checklist, scope creep
+│   ├── review-and-validation.md      review types, quality checklist, defect taxonomy, requirement smells, test derivation
+│   ├── change-control.md             triage, impact analysis, impact checklist, scope creep
 │   ├── requirements-management.md    attributes, status, baselining, labeling, traceability health, risk statements
 │   ├── agile-requirements.md         INVEST, story splitting, DoR/DoD, just-in-time elaboration
 │   ├── workflow-gates.md             exit checklists per phase, process anti-patterns, scaling to project size
@@ -113,7 +113,7 @@ skill/
 
 ## Acknowledgments
 
-The EARS format section, edge-case patterns, and validation checklist were adapted from an MIT-licensed [requirements-engineering skill](https://github.com/jasonkneen/kiro/blob/main/skills/requirements-engineering/) by the **[Kiro Team](https://github.com/jasonkneen/kiro)**, then integrated into this skill's broader 16-stage workflow and cross-referenced against IEEE 29148.
+The EARS format section, edge-case patterns, and validation checklist (now part of `review-and-validation.md`) were adapted from an MIT-licensed [requirements-engineering skill](https://github.com/jasonkneen/kiro/blob/main/skills/requirements-engineering/) by the **[Kiro Team](https://github.com/jasonkneen/kiro)**, then integrated into this skill's broader 16-stage workflow and cross-referenced against IEEE 29148.
 
 v1.1.0 was informed by reviewing other requirements and specification skills: [jdm4pku/RE-Skills](https://github.com/jdm4pku/RE-Skills) (based on Karl Wiegers & Joy Beatty's *Software Requirements*, 3rd ed.), Kiro's requirements-engineering skill, an Ouroboros-inspired "deep interview" skill with ambiguity scoring, an intent-driven-development skill built around acceptance briefs, a BDD/use-case specification skill, and SpecFrame. Topics, checklists, and techniques were compared against this skill to find gaps; all text here is written independently. Techniques named in the skill (EARS, Planguage, Fagan inspection, MoSCoW, INVEST, decision tables, the "Mom Test") are established practices credited to their originators.
 

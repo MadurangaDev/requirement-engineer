@@ -23,15 +23,15 @@ Examples:
 - Unwanted behavior: *IF the barcode scanner cannot read a label, THEN the system SHALL allow manual entry of the identifier.*
 - Optional: *WHERE the GHS labeling module is installed, the system SHALL generate GHS-compliant labels.*
 
-### Kiro-style shorthand (also accepted)
+### Existing documents that use WHEN…THEN
 
-Many teams write `WHEN [event] THEN [system] SHALL [response]` and `IF [condition] THEN [system] SHALL [response]` for everything (this is the form used in Kiro's requirements skill). It's fine, and the examples in this skill use it, but note the canonical distinction: **`IF … THEN` marks unwanted behavior; `WHEN` marks a trigger; `WHILE` marks a state.** If the user's team already has a house style, follow it consistently.
+Write new requirements in the canonical form: `THEN` belongs only to `IF` (unwanted behavior). Some teams and tools write `WHEN … THEN … SHALL`; when editing such a document, keep its house style rather than mixing the two.
 
-Add AND/OR conditions inside the trigger for compound cases (`WHEN [event] AND [condition] …`), and put the measurable target in the response for performance statements (`… SHALL respond within 2 s at P95`) — see `quality-attributes.md` for how to find the number.
+Add AND/OR conditions inside the trigger for compound cases (`WHEN [event] AND [condition], the [system] SHALL …`), and put the measurable target in the response for performance statements (`… SHALL respond within 2 s at P95`); see `quality-attributes.md` for how to find the number.
 
 ## Rules
 
-- One requirement = one testable statement. If a sentence needs "and" to join two unrelated behaviors, split it (see Requirement Granularity Control in the operating discipline).
+- One requirement = one testable statement. If a sentence needs "and" to join two unrelated behaviors, split it (see "Compound requirement" in `review-and-validation.md`).
 - Always name the actor: "the system," not "it."
 - Include the trigger or state. "The system shall display an error message" — when? Under what condition?
 - Prefer positive over negative statements ("shall require a valid CAS number before saving" beats "shall not allow saving without one"). Negative requirements are fine for security and safety constraints, but name exactly what is prohibited and for whom.
@@ -50,46 +50,22 @@ The common failure is "should" written where the stakeholder actually needs it: 
 
 Apply these to every requirement, not just the obvious ones:
 
-- **Empty/null:** `WHEN [collection/input] is empty THEN system SHALL [display empty state / reject / default]`
-- **Boundary values:** `WHEN [value] equals [minimum/maximum] THEN system SHALL [specific behavior]`
-- **Operation failure:** `WHEN [operation] fails THEN system SHALL [display error / retry / log]`
-- **Unauthorized access:** `IF user is not authenticated/authorized THEN system SHALL [redirect / deny / log attempt]`
-- **Concurrent access:** `WHEN multiple users access [same resource] concurrently THEN system SHALL [conflict resolution behavior]`
+- **Empty/null:** `WHEN [collection/input] is empty, the system SHALL [display empty state / reject / default]`
+- **Boundary values:** `WHEN [value] equals [minimum/maximum], the system SHALL [specific behavior]`
+- **Operation failure:** `WHEN [operation] fails, the system SHALL [display error / retry / log]`
+- **Unauthorized access:** `IF user is not authenticated/authorized, THEN the system SHALL [redirect / deny / log attempt]`
+- **Concurrent access:** `WHEN multiple users access [same resource] concurrently, the system SHALL [conflict resolution behavior]`
 
-## Validation Checklist (quick pass, before calling requirements done)
+## Before calling requirements done
 
-Run this at the point of writing — don't defer all validation to Stage 12. It's a fast gut-check, not a replacement for the fuller IEEE 29148 characteristics list in `templates/srs.md`.
-
-**Completeness**
-- [ ] All user roles identified and addressed
-- [ ] Normal flow covered
-- [ ] Edge cases documented (see patterns above)
-- [ ] Error/failure cases handled
-- [ ] Business rules captured separately from functional requirements
-
-**Clarity**
-- [ ] Precise language, no ambiguous terms (fast, easy, user-friendly, scalable) left unresolved
-- [ ] Jargon avoided or defined in the glossary
-- [ ] Expected behavior is specific enough to disagree with if wrong
-
-**Consistency**
-- [ ] EARS format used throughout
-- [ ] Terminology matches the glossary across every document touched
-- [ ] No contradictory requirements left unresolved
-- [ ] Similar scenarios handled the same way (don't special-case arbitrarily)
-
-**Testability**
-- [ ] Every requirement can be verified
-- [ ] Success criteria are observable, not subjective
-- [ ] Inputs and expected outputs are specified
-- [ ] Performance requirements have numbers, not adjectives
+Run the quality checklist in `review-and-validation.md`.
 
 ## Bad → Good
 
 | Bad | Good | Why |
 |-----|-------|-----|
-| "System should be fast" | "WHEN user submits search THEN system SHALL return results within 2 seconds" | Vague → measurable |
-| "System shall use Redis for caching" | "WHEN user requests frequently accessed data THEN system SHALL return cached results" | Implementation detail leaked into a requirement — see Architecture Neutrality |
-| Only happy-path documented | Every WHEN/THEN paired with an IF for the failure case | Missing error cases |
-| "System should be user-friendly" | "WHEN new user completes onboarding THEN system SHALL require no more than 3 clicks to reach the dashboard" | Untestable → testable |
+| "System should be fast" | "WHEN user submits search, the system SHALL return results within 2 seconds" | Vague → measurable |
+| "System shall use Redis for caching" | "WHEN user requests frequently accessed data, the system SHALL return cached results" | Implementation detail leaked into a requirement — see Architecture Neutrality |
+| Only happy-path documented | Every WHEN paired with an IF…THEN for the failure case | Missing error cases |
+| "System should be user-friendly" | "WHEN new user completes onboarding, the system SHALL require no more than 3 clicks to reach the dashboard" | Untestable → testable |
 | Two requirements that silently contradict | Conflicts named explicitly and routed to Stage 8 (Analysis) for resolution | Never resolve a conflict by picking a side unilaterally |

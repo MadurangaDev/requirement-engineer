@@ -23,22 +23,32 @@ Customers should be able to check the status of a recent order in the app even w
 **User Story:** As a customer with no signal, I want to see my order's last known status, so that I'm not left with a blank screen.
 
 **Acceptance Criteria (EARS):**
-1. WHEN the app has no network connectivity THEN system SHALL display the most recently cached order status along with a "last updated [timestamp]" label
-2. IF no cached status exists for an order (e.g. first-ever load with no connectivity) THEN system SHALL display an explicit "unable to load — no connection" state rather than a blank or misleading default
-3. WHEN connectivity is restored THEN system SHALL automatically refresh the displayed status within 5 seconds without requiring manual user action
+- **FR-001:** WHEN the app has no network connectivity, the system SHALL display the most recently cached order status along with a "last updated [timestamp]" label
+- **FR-002:** IF no cached status exists for an order (e.g. first-ever load with no connectivity), THEN the system SHALL display an explicit "unable to load — no connection" state rather than a blank or misleading default
+- **FR-003:** WHEN connectivity is restored, the system SHALL automatically refresh the displayed status within 5 seconds without requiring manual user action
 
 ### Requirement 2: Push Notification on Status Change
 **User Story:** As a customer, I want to be notified when my order status changes, so that I don't have to keep checking manually.
 
 **Acceptance Criteria (EARS):**
-1. WHEN an order status changes AND the user has granted push permission THEN system SHALL send a push notification within 60 seconds of the change
-2. IF the user has denied push permission THEN system SHALL NOT prompt repeatedly on every order update — surface an in-app, non-blocking banner suggesting they enable it instead, at most once per app session
-3. WHEN the user taps the notification THEN system SHALL open directly to that order's status screen, using cached data if currently offline
+- **FR-004:** WHEN an order status changes AND the user has granted push permission, the system SHALL send a push notification within 60 seconds of the change
+- **FR-005:** IF the user has denied push permission, THEN the system SHALL NOT prompt repeatedly on every order update — surface an in-app, non-blocking banner suggesting they enable it instead, at most once per app session
+- **FR-006:** WHEN the user taps the notification, the system SHALL open directly to that order's status screen, using cached data if currently offline
+
+## Model check: push notification (decision table)
+
+| | R1 | R2 | R3 |
+|---|---|---|---|
+| **Status changed** | Y | Y | N |
+| **Push permission granted** | Y | N | — |
+| **Send push (FR-004)** | X | | |
+| **In-app banner, once per session (FR-005)** | | X | |
+| **No action** | | | X |
 
 ## Non-Functional Requirements
-- **Offline resilience:** Last-known state for at least the 5 most recent orders SHALL be cached locally
-- **Platform compliance:** Push permission requests SHALL follow platform guidelines (iOS: contextual pre-prompt before the system dialog; Android 13+: runtime notification permission) — required for app-store review, not optional polish
-- **Battery/data:** Background sync on connectivity restore SHALL NOT trigger a full app refresh — only the affected order's data
+- **NFR-001 Offline resilience:** Last-known state for at least the 5 most recent orders SHALL be cached locally
+- **NFR-002 Platform compliance:** Push permission requests SHALL follow platform guidelines (iOS: contextual pre-prompt before the system dialog; Android 13+: runtime notification permission) — required for app-store review, not optional polish
+- **NFR-003 Battery/data:** Background sync on connectivity restore SHALL NOT trigger a full app refresh — only the affected order's data
 
 ## Out of Scope
 - Real-time live tracking map (this feature is status-state only, not location tracking)

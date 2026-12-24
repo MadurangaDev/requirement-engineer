@@ -11,19 +11,33 @@ Stage 12 asks whether the requirements are *right*, *clear*, and *testable* befo
 | **Walkthrough** (author leads, group reacts) | A meeting | Building shared understanding; early drafts |
 | **Formal inspection** (Fagan-style) | Days | High-risk or regulated systems; baselining a core spec |
 
-For solo work with Claude, the realistic version is: self-check with the checklists below → produce a Validation Report (`templates/validation-report.md`) → hand it to the human stakeholders for the review meeting.
+For solo work with Claude, the realistic version is: self-check with the checklist below → produce a Validation Report (`templates/validation-report.md`) → hand it to the human stakeholders for the review meeting.
 
 ### Formal inspection in brief
 
 Roles: **author**, **moderator** (runs the process), **reader** (paraphrases each requirement), **recorder** (logs defects), **inspectors** (prepare in advance). Steps: planning → overview → individual preparation → inspection meeting → rework → follow-up. Inspect small chunks (a few pages); log defects, don't fix them in the meeting.
 
-## Content checklist
+## Quality checklist
 
-Run per requirement; cross-check with the IEEE 29148 characteristics (`ieee-standards.md`) and the quick checklist in `ears-format.md`.
+This is the only quality checklist in the skill; templates point here. Definitions of the IEEE 29148 characteristics are in `ieee-standards.md`.
 
-**Each requirement is:** singular · unambiguous · verifiable · necessary · feasible · traceable to a goal · written with an actor and SHALL · free of implementation detail.
+**Each requirement**
+- [ ] Necessary: traces to a goal and has a source
+- [ ] Appropriate: right level of detail, no unneeded design or implementation
+- [ ] Unambiguous: one reading; vague terms replaced or defined
+- [ ] Complete: actor, trigger or state, and response; inputs and outputs specified
+- [ ] Singular: one testable behavior
+- [ ] Feasible: the delivery team can build it within constraints
+- [ ] Verifiable: observable result and a named verification method; numbers for quality attributes
+- [ ] Correct: confirmed by a stakeholder, or labelled as an assumption
+- [ ] Conforming: follows the EARS form and template, has a unique ID
 
-**The set is:** complete (all actors, flows, failure paths, NFRs, interfaces covered) · consistent (no conflicts, same terms) · non-redundant · prioritized · version-controlled.
+**The set**
+- [ ] Complete: all user roles, normal flows, edge and failure cases, quality attributes and interfaces
+- [ ] Consistent: no contradictions; same terms as the glossary; similar cases handled alike
+- [ ] Business rules kept separate from functional requirements
+- [ ] Not duplicated, prioritized, traceable both ways, versioned
+- [ ] Remaining TBDs listed, each with an owner
 
 ## Requirement smells (rewrite or question each)
 
@@ -62,27 +76,6 @@ Use `templates/validation-report.md`: scope reviewed, method, findings by severi
 - **Too-large review packets** — reviewers skim past page ten; chunk it.
 - **No author/reviewer separation** — authors can't see their own ambiguities.
 - **Defects found but not tracked** — log every one with an owner, or it comes back as a production bug.
-
-## Ten characteristics of a good individual requirement
-
-Use as the per-requirement checklist (it overlaps with the IEEE 29148 list in `ieee-standards.md`; either works, don't run both).
-
-| Characteristic | Test question |
-|---|---|
-| Complete | Can a developer implement this without asking questions? |
-| Correct | Has a stakeholder confirmed it's what they need? |
-| Feasible | Has the delivery team confirmed it's achievable? |
-| Necessary | What happens if we remove it? Does it trace to a goal? |
-| Prioritized | Is it ranked against competing requirements? |
-| Unambiguous | Would two readers interpret it identically? |
-| Verifiable | Can I write a test for it? |
-| Consistent | Does it conflict with any other requirement? |
-| Modifiable | Is it stated once and cross-referenced, not duplicated? |
-| Traceable | Does it have a unique ID, a source, and a test link? |
-
-## Characteristics of the whole specification
-
-Complete (no TBDs left) · Consistent · Modifiable (each requirement stated once) · Traceable · Correct (validated with stakeholders) · Ranked (priorities assigned) · Unambiguous (glossary covers all domain terms) · Verifiable (every quality attribute has a fit criterion).
 
 ## Defect taxonomy and severity
 

@@ -4,13 +4,15 @@ The detailed machinery behind `confidence-interview.md`. Read that first for the
 
 ## Choosing a format
 
+**Default: Format A, one question per turn.** Use B or C only when the person asks to answer several questions at once.
+
 | Situation | Format |
 |---|---|
-| Many independent unknowns; the person wants to answer fast (phone, little time) | **B — Batched numbered round** |
-| Vague idea, unstable core entities, high stakes, or answers keep shifting | **A — One question at a time, with scoring** |
-| A knowledgeable person and a decision tree with clear dependencies | **C — Frontier rounds** |
+| Any interview, unless the person asks otherwise | **A — One question at a time, with scoring** |
+| The person wants to answer in bulk (phone, little time, many independent unknowns) | **B — Batched numbered round** |
+| The person wants rounds over a decision tree with clear dependencies | **C — Frontier rounds** |
 
-A sensible default for a new project: run the Round 0 topology gate, use **B** for the independent big-picture questions, then drop to **A** for whatever stays fuzzy. Say which format you're using and why; switch if it isn't working.
+For a new project: run the Round 0 topology gate, then Format A. Say when you switch format and why.
 
 ## Round 0 — lock the topology first
 
@@ -30,7 +32,7 @@ Before depth-first questioning, list the top-level components that can succeed o
 
 ## Format B — batched numbered round
 
-For the first response and follow-ups, put every important question the person can answer **right now** in one message, instead of drip-feeding.
+When the person has asked for bulk questions, put every important question the person can answer **right now** in one message, instead of drip-feeding.
 
 - **Lead** with one or two lines of purpose and any recommendation, then the questions, grouped under topic headings.
 - **Numbered answer template** (1, 1a, 1b…). Elements answerable in one short sentence may share a number; give each its own short label. Policies needing explanation get their own number — don't bury complex rules in one paragraph.

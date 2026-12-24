@@ -19,7 +19,7 @@
 ## 5. Requirements Summary
 | ID | Requirement (EARS format — see `references/ears-format.md`) | Priority |
 |----|------------------------------------------------------------|----------|
-| PRD-001 | WHEN... THEN system SHALL... | Must |
+| PRD-001 | WHEN …, the system SHALL … | Must |
 
 ## 6. Success Metrics
 | Metric | Baseline | Target |

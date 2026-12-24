@@ -19,14 +19,17 @@ Small teams don't need a formal board; they do need one named decider and a writ
 
 ## Impact analysis checklist
 
-- **Requirements** — which other requirements, business rules, or NFRs conflict or depend on this? (use the traceability matrix)
-- **Design/implementation** — which components, data structures, interfaces change?
-- **Tests** — which acceptance criteria and test cases change or are added?
-- **Documentation** — which documents, help text, training, glossary entries?
-- **Effort and schedule** — estimate by role, and the cost of *not* doing it
-- **Risk** — new technical or regulatory risk; effect on other commitments
-- **Value** — what does the requester gain; is there a cheaper way to get most of it?
-- **Alternatives** — defer, partial implementation, workaround
+Trace from the changed requirement through the traceability matrix, then answer:
+
+- [ ] **Requirements and business rules** — what conflicts with or depends on this? Is a documented rule altered?
+- [ ] **Quality attributes and compliance** — performance, security, usability, new legal obligations?
+- [ ] **Design** — which architecture, components, data structures or external interfaces change?
+- [ ] **Already built** — does it touch implemented or deployed requirements, or wait on an unfinished feature?
+- [ ] **Tests** — which acceptance criteria and test cases change, break or are added?
+- [ ] **Documentation** — which specs, help text, training and glossary entries?
+- [ ] **Effort, schedule, cost** — estimate by role, including the cost of not doing it
+- [ ] **Risk and value** — new risks, effect on other commitments, what the requester gains
+- [ ] **Alternatives** — defer, partial implementation, workaround, cheaper way to get most of it
 
 ## Spotting scope creep
 
@@ -42,34 +45,12 @@ After an approved change, walk the Deliverable → Template Map in `SKILL.md`: S
 - **Approve-by-default** — every request accepted because refusing is awkward.
 - **Impact analysis by gut feel** — skipped traceability means missed downstream effects.
 - **No rejected-change record** — the same request returns every month; record *why* it was declined.
+- **Rubber-stamp board** — everything approved without reading the impact analysis, so changes outpace capacity.
 - **Bureaucracy for trivia** — scale the process to the risk: typo fixes need no board.
-
-## Implications checklist
-
-For each proposed change, ask:
-
-- [ ] Does it conflict with an existing requirement?
-- [ ] Does it affect a quality attribute (performance, security, usability)?
-- [ ] Does it need architecture changes?
-- [ ] Does it affect an interface to an external system?
-- [ ] Does it alter documented business rules?
-- [ ] Does it introduce regulatory or compliance obligations?
-- [ ] Does it affect user documentation or training?
-- [ ] Does it invalidate existing test cases?
-- [ ] Does it touch requirements already implemented or deployed?
-- [ ] Does it depend on another unfinished feature?
-
-Then list the affected work products by tracing from the requirement through the traceability matrix (SRS, architecture, UI, data, tests, user docs, training), with the nature of the change for each, and estimate effort, schedule, and cost.
 
 ## Change request record
 
 A useful record carries: ID, date, requester, change type (enhancement, defect correction, constraint change, interface change), description, rationale, priority, requirements and other work products affected, implications, effort/schedule/cost estimates, new risks, dependencies, alternatives considered, status (Submitted → Under Review → Approved / Rejected / Deferred → Implemented), and the resolution with its rationale. `templates/change-request.md` has all of these.
-
-## More anti-patterns
-
-- **Rubber-stamp board** — everything approved without reading the impact analysis, so changes outpace capacity.
-- **Gold-plated analysis** — eight hours of analysis for a two-hour change; scale the depth to size and risk.
-- **Impact analysis without traceability** — affected work products get guessed instead of traced.
 
 ## When a criterion can't be met mid-build
 

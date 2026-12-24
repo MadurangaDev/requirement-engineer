@@ -25,9 +25,9 @@ Automated reminders sent to patients ahead of scheduled appointments, to reduce 
 **User Story:** As a patient, I want a reminder before my appointment, so that I don't forget and miss it.
 
 **Acceptance Criteria (EARS):**
-1. WHEN an appointment is scheduled more than 24 hours in advance THEN system SHALL send a reminder 24 hours before the appointment time
-2. IF the patient has no valid phone number or email on file THEN system SHALL flag the appointment for manual front-desk follow-up instead of failing silently
-3. WHEN a reminder is sent THEN system SHALL log delivery status (sent/failed/opted-out) for audit purposes
+- **FR-001:** WHEN an appointment is scheduled more than 24 hours in advance, the system SHALL send a reminder 24 hours before the appointment time
+- **FR-002:** IF the patient has no valid phone number or email on file, THEN the system SHALL flag the appointment for manual front-desk follow-up instead of failing silently
+- **FR-003:** WHEN a reminder is sent, the system SHALL log delivery status (sent/failed/opted-out) for audit purposes
 
 **Edge Cases:**
 - Appointment scheduled less than 24 hours out → send an immediate reminder rather than skipping it
@@ -37,13 +37,25 @@ Automated reminders sent to patients ahead of scheduled appointments, to reduce 
 **User Story:** As front desk staff, I want repeat no-shows flagged, so that we can follow up before booking future appointments.
 
 **Acceptance Criteria (EARS):**
-1. WHEN a patient has two or more no-shows within a rolling 12-month period THEN system SHALL flag their record as "at-risk"
-2. IF a patient's record is flagged "at-risk" THEN system SHALL display the flag to front desk staff at next booking, without blocking the booking outright (business decision — confirm with stakeholder whether blocking is actually wanted; do not assume)
+- **FR-004:** WHEN a patient has two or more no-shows within a rolling 12-month period, the system SHALL flag their record as "at-risk"
+- **FR-005:** WHEN front desk staff book an appointment for a patient flagged "at-risk", the system SHALL display the flag, without blocking the booking outright (business decision — confirm with stakeholder whether blocking is actually wanted; do not assume)
 
 ## Non-Functional Requirements
-- **Compliance:** All PHI in reminder content and logs SHALL be encrypted in transit and at rest; third-party delivery providers require a signed BAA (HIPAA) — **confirm current vendor's BAA status before build**
-- **Security:** Access to no-show flags and delivery logs restricted to authenticated clinic staff roles
-- **Performance:** Reminder dispatch job SHALL complete for a full day's schedule within 15 minutes of the scheduled run
+- **NFR-001 Compliance:** All PHI in reminder content and logs SHALL be encrypted in transit and at rest; third-party delivery providers require a signed BAA (HIPAA) — **confirm current vendor's BAA status before build**
+- **NFR-002 Security:** Access to no-show flags and delivery logs restricted to authenticated clinic staff roles
+- **NFR-003 Performance:** Reminder dispatch job SHALL complete for a full day's schedule within 15 minutes of the scheduled run
+
+## Quality attribute detail (Planguage)
+
+```
+Tag:    Performance.ReminderDispatch
+Gist:   A full day's reminders go out promptly
+Scale:  Minutes from scheduled run to last reminder handed to the provider
+Meter:  Job logs, measured on the busiest clinic day
+Past:   none (new system)
+Must:   [TBD — needs input from clinic admin]
+Plan:   ≤ 15 minutes (NFR-003)
+```
 
 ## Out of Scope
 - Two-way SMS conversation / chatbot-style rescheduling (only confirm/cancel reply parsing, not open text handling)

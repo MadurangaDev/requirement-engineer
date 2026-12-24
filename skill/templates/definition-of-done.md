@@ -16,7 +16,7 @@ A story/requirement is Done only when every applicable item below is true. Don't
 
 ## Requirements Traceability
 - [ ] Traceability matrix updated (`traceability-matrix.md`)
-- [ ] Requirement status moved to Approved/Baselined if applicable (see reasoning-framework.md maturity ladder)
+- [ ] Requirement delivery status moved to Verified, with test evidence (see `references/requirements-management.md`)
 
 ## Documentation
 - [ ] User-facing documentation updated if behavior changed

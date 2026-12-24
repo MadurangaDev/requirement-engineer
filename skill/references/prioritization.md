@@ -44,6 +44,35 @@ Priority = Value% / ((Cost% × cost weight) + (Risk% × risk weight))
 
 where each % is the item's share of the column total. Sort descending; review the order for sanity rather than treating it as gospel. Template: `templates/prioritization-matrix.md`. Benefit and penalty come from business stakeholders, cost and risk from the builders — don't let one group score all four.
 
+## $100 test
+
+Each stakeholder splits 100 points across the items; spend more on what matters more. Add the totals and rank. Works for roughly 5–15 items. Weakness: people can put everything on one item to game the result, so look at the spread, not only the total.
+
+## Pairwise comparison
+
+Compare every pair ("if you could have only one, A or B?") and count wins. Gives a strict order, but needs n(n−1)/2 comparisons (45 for 10 items), so keep the set small. Circular results (A beats B beats C beats A) show the criterion is unclear.
+
+## Kano
+
+Ask two questions per feature: how would you feel if it were there, and if it were missing? The pair of answers classifies it:
+
+- **Basic (must-be)** — expected; absence causes dissatisfaction, presence earns no credit
+- **Performance** — satisfaction rises with how well it's done
+- **Delighter (attractive)** — unexpected; presence pleases, absence isn't missed
+- **Indifferent** — no effect either way
+- **Reverse** — some users are better off without it
+
+Cover Basics first, compete on Performance, add a few Delighters. Ask real users; the team's guess isn't Kano data.
+
+## WSJF (Weighted Shortest Job First)
+
+```
+WSJF = Cost of Delay / Job size
+Cost of Delay = user/business value + time criticality + risk reduction or opportunity enablement
+```
+
+Score each part relatively (e.g. 1, 2, 3, 5, 8, 13, 20) and do the highest WSJF first. Without a sense of what delay costs, the numbers are guesses; use value/cost/risk scoring instead.
+
 ## Process notes
 
 - Prioritize at the right level (features, then requirements within a feature), not one flat list.

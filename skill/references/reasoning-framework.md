@@ -75,6 +75,19 @@ Alongside the knowledge state, tag every item with where it came from, so an AI 
 
 Proposals become requirements only when the person selects them; silence, a planned test, or "it seemed obvious" is neither a decision nor a verification. Don't fill blank input with invented facts or turn a suggestion into a mandatory requirement without approval.
 
+## How the labels fit together
+
+Each label answers a different question. Don't substitute one for another.
+
+| Label set | Question | Values | Use on |
+|---|---|---|---|
+| Provenance | Who did this come from? | confirmed, supplied, evidenced, proposed, unresolved | every captured item |
+| Knowledge state | Is it true? | Unknown, Hypothesized, Observed, Verified, Rejected, Superseded | facts and conclusions |
+| Maturity | How well is it specified? | Draft → Candidate → Analyzed → Validated → Approved → Baselined | requirements before delivery |
+| Delivery status | Where is it in delivery? | Proposed → Approved → Implemented → Verified (or Deferred, Rejected, Deleted) | baselined or backlog items (`requirements-management.md`) |
+
+Rules: an item whose provenance is *proposed* or *unresolved* can't be Approved. Delivery status *Proposed* means "not yet agreed", whoever suggested it. *Verified* as a knowledge state means the statement is confirmed; as a delivery status it means the built behavior passed its test, so say which you mean.
+
 ## What code and files can't tell you
 
 Inspect the repository, schemas, documents, and tests before asking for **technical facts** — how the system behaves today, its conventions, its contracts. Never infer **business constraints** from them: business rules, compliance and regulatory duties, contractual SLAs, pricing, retention policy, priorities, and target users are only knowable from the person or an authoritative document (PRD, contract, policy). Treat them as unknown until supplied; record them as assumptions to confirm, never as "discovered facts." The code shows what the system *does*, not what the business *requires*.

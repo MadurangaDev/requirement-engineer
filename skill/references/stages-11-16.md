@@ -6,7 +6,7 @@ Produce formal artifacts from `templates/` (see the Deliverable → Template Map
 
 ## Stage 12 — Validation
 
-Choose a review approach and run the checklists in `review-and-validation.md` (self-check → walkthrough → formal inspection by risk), including the requirement-smell table and the "sketch a test for it" check. Explicitly list what's missing, ambiguous, conflicting, or weakly worded rather than silently fixing and hiding the gap.
+Choose a review approach and run the quality checklist in `review-and-validation.md` (self-check → walkthrough → formal inspection by risk), including the requirement-smell table and the "sketch a test for it" check. Explicitly list what's missing, ambiguous, conflicting, or weakly worded rather than silently fixing and hiding the gap.
 
 Output: `templates/validation-report.md`.
 
